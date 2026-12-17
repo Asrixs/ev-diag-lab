@@ -1,0 +1,46 @@
+VERSION ""
+
+
+NS_ :
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	BA_DEF_DEF_
+
+BS_:
+
+BU_: VCU BMS TCU OBC DIAG
+
+
+BO_ 256 Drive_Status: 8 VCU
+ SG_ VehicleSpeed : 0|16@1+ (0.01,0) [0|250] "km/h" DIAG
+ SG_ GearState : 16|2@1+ (1,0) [0|3] "" DIAG
+ SG_ AccelPedalPos : 24|8@1+ (0.5,0) [0|100] "%" DIAG
+
+BO_ 272 BMS_Status: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|500] "V" DIAG
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-500|500] "A" DIAG
+ SG_ StateOfCharge : 32|10@1+ (0.1,0) [0|100] "%" DIAG
+
+
+CM_ BU_ VCU "Vehicle control unit: driving state and vehicle-level alerts.";
+CM_ BU_ BMS "Battery management system: HV pack and cell measurements.";
+CM_ BU_ TCU "Thermal control unit: coolant loop, cabin and ambient temperatures.";
+CM_ BU_ OBC "On-board charger: charging state and power.";
+CM_ BU_ DIAG "Diagnostic service: listens to every message.";
+CM_ BO_ 256 "Driving state, sent by the vehicle control unit.";
+CM_ SG_ 256 VehicleSpeed "Vehicle speed over ground.";
+CM_ SG_ 256 GearState "Selected gear.";
+CM_ SG_ 256 AccelPedalPos "Accelerator pedal position, 0 = released.";
+CM_ BO_ 272 "HV battery pack state, sent by the battery management system.";
+CM_ SG_ 272 PackVoltage "Measured HV pack terminal voltage.";
+CM_ SG_ 272 PackCurrent "Pack current. Positive = discharging (driving), negative = charging.";
+CM_ SG_ 272 StateOfCharge "Estimated state of charge.";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 256 100;
+BA_ "GenMsgCycleTime" BO_ 272 100;
+
+VAL_ 256 GearState 0 "P" 1 "R" 2 "N" 3 "D" ;

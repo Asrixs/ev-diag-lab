@@ -4,13 +4,13 @@
 
 ## 1. Development environment
 
-- [ ] 1.1 [core] Install WSL2 with Ubuntu 24.04, then `uv` and `can-utils` inside it; clone the repo into the Linux home folder. Verify: `uv run pytest` passes inside WSL.
-- [ ] 1.2 [core] Create a virtual CAN interface: `sudo modprobe vcan`, `sudo ip link add dev vcan0 type vcan`, `sudo ip link set up vcan0`. Verify: `cansend vcan0 123#DEADBEEF` appears in `candump vcan0` in a second terminal. If `modprobe` fails, record it in `docs/learning-log.md` and continue on the virtual bus.
-- [ ] 1.3 [scaffold] Update the CI actions to versions that run on Node 24. Verify: the CI run has no Node 20 deprecation annotation.
+- [x] 1.1 [core] Install WSL2 with Ubuntu 24.04, then `uv` and `can-utils` inside it; clone the repo into the Linux home folder. Verify: `uv run pytest` passes inside WSL.
+- [x] 1.2 [core] Create a virtual CAN interface: `sudo modprobe vcan`, `sudo ip link add dev vcan0 type vcan`, `sudo ip link set up vcan0`. Verify: `cansend vcan0 123#DEADBEEF` appears in `candump vcan0` in a second terminal. If `modprobe` fails, record it in `docs/learning-log.md` and continue on the virtual bus.
+- [x] 1.3 [scaffold] Update the CI actions to versions that run on Node 24. Verify: the CI run has no Node 20 deprecation annotation.
 
 ## 2. Signal catalog
 
-- [ ] 2.1 [scaffold] Add `signals/ev.dbc` with `Drive_Status` and `BMS_Status` as worked examples, `signals/README.md` explaining frames, scale and offset, and the catalog tests (names, unique IDs, 8-byte limit, cycle times, units and ranges, round trip). Verify: the tests for these two messages pass, and the tests for the other four fail.
+- [x] 2.1 [scaffold] Add `signals/ev.dbc` with `Drive_Status` and `BMS_Status` as worked examples, `signals/README.md` explaining frames, scale and offset, and the catalog tests (names, unique IDs, 8-byte limit, cycle times, units and ranges, round trip). Verify: the tests for these two messages pass, and the tests for the other four fail.
 - [ ] 2.2 [core] Add `BMS_CellStats` and `Thermal_Status` to the DBC (choose bit positions, scale and offset). Verify: their catalog tests pass.
 - [ ] 2.3 [core] Add `Charger_Status` (with a value table for `ChargeState`) and `VCU_Alerts`. Verify: all catalog tests pass.
 - [ ] 2.4 [core] Document every signal (unit, range, resolution) in a table in `signals/README.md`. Verify: Claude's review finds no mismatch with the DBC.
