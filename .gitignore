@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / UI
+node_modules/
+ui/dist/
+playwright-report/
+test-results/
+
+# Rust
+target/
+
+# C
+*.o
+*.out
+
+# Data and recordings (large or generated)
+data/raw/
+recordings/*.log
+!recordings/samples/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code (personal settings stay local)
+.claude/settings.local.json

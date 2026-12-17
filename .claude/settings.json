@@ -1,0 +1,10 @@
+{
+  "env": {
+    "SUPERPOWERS_DISABLE_TELEMETRY": "1",
+    "OPENSPEC_TELEMETRY": "0"
+  },
+  "outputStyle": "Learning",
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true
+  }
+}
